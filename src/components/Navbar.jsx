@@ -1,17 +1,16 @@
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 w-full z-50 bg-white text-gray-900 shadow">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold">Aarushi Upadhyaya</h1>
-        <div className="space-x-6">
-          <a href="#home" className="text-gray-900 hover:text-blue-800">Home</a>
-          <a href="#about" className="text-gray-900 hover:text-blue-800">About</a>
-          <a href="#experience" className="text-gray-900 hover:text-blue-800">Experience</a>
-          <a href="#projects" className="text-gray-900 hover:text-blue-800">Projects</a>
-          <a href="#contact" className="text-gray-900 hover:text-blue-800">Contact</a>
+    <nav aria-label="Primary navigation" className="fixed top-0 z-50 w-full border-b border-[#d9dcd7]/80 bg-[#f7f7f4]/90 backdrop-blur-md">
+      <div className="section-wrap flex h-16 items-center justify-between">
+        <a href="#home" className="font-semibold tracking-tight text-[#151719]">Aarushi Upadhyaya<span className="text-[#4b5fd1]">.</span></a>
+        <div className="hidden items-center gap-6 md:flex">
+          <a href="#about" className="nav-link">About</a>
+          <a href="#experience" className="nav-link">Experience</a>
+          <a href="#projects" className="nav-link">Projects</a>
+          <a href="#contact" className="nav-link">Contact</a>
         </div>
+        <a href="#contact" className="text-sm font-semibold text-[#273ba8] md:hidden">Say hello ↗</a>
       </div>
     </nav>
   );
 }
-

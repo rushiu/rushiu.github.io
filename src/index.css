@@ -1,3 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-[#f7f7f4] text-[#151719] antialiased; font-family: 'DM Sans', sans-serif; }
+  ::selection { @apply bg-[#c7d0ff] text-[#151719]; }
+  a, button { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4b5fd1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f7f4]; }
+  .skip-link { @apply sr-only fixed left-4 top-4 z-[60] rounded bg-[#151719] px-4 py-3 text-sm font-semibold text-white focus:not-sr-only; }
+}
+
+@layer components {
+  .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-[0.17em] text-[#52606b]; }
+  .section-label { @apply font-mono text-lg font-medium uppercase tracking-[0.12em] text-[#273ba8]; }
+  .display { font-family: 'Fraunces', serif; }
+  .rule { @apply border-t border-[#d9dcd7]; }
+  .section-wrap { @apply mx-auto max-w-6xl px-6 sm:px-10; }
+  .nav-link { @apply text-sm font-medium text-[#4c5359] transition-colors hover:text-[#273ba8]; }
+  .button-primary { @apply inline-flex items-center justify-center rounded-full bg-[#273ba8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1c2d86]; }
+  .button-secondary { @apply inline-flex items-center justify-center rounded-full border border-[#aeb4b2] px-5 py-3 text-sm font-semibold text-[#20252a] transition hover:border-[#273ba8] hover:text-[#273ba8]; }
+}
