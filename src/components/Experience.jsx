@@ -1,22 +1,26 @@
-import {useState} from 'react'
+import { useId, useState } from 'react'
 
 function ExperienceCard ({title, company, date, summary, details}) {
     const [open, setOpen] = useState(false);
+    const detailsId = useId();
 
     return (
-        <li className="ml-4">
-            <div className="absolute -left-2 w-4 h-4 bg-blue-600 rounded-full border-2 border-white"></div>
-            <h3 className="text-xl font-semibold text-black">{title} @ {company}</h3>
-            <span className="text-sm text-black">{date}</span>
-            <p className="mt-2 text-back">{summary}</p>
+        <li className="relative ml-5 pb-2">
+            <div className="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#4b5fd1]"></div>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#63707b]">{date}</p>
+            <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#151719]">{title}</h3>
+            <p className="mt-1 font-medium text-[#273ba8]">{company}</p>
+            {summary && <p className="mt-3 max-w-2xl leading-7 text-[#4c5359]">{summary}</p>}
             <button
                 onClick={() => setOpen(!open)}
-                className="mt-2 text-blue-600 hover:underline text-sm"
+                aria-expanded={open}
+                aria-controls={detailsId}
+                className="mt-3 text-sm font-semibold text-[#273ba8] hover:underline"
             >
                 {open ? 'Hide details ▲' : 'Show details ▼'}
             </button>
             {open && (
-                <ul className="mt-2 list-disc list-inside text-gray-900 text-sm space-y-1">
+                <ul id={detailsId} className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[#4c5359]">
                 {details.map((point, i) => (
                     <li key={i}>{point}</li>
                 ))}
@@ -28,15 +32,13 @@ function ExperienceCard ({title, company, date, summary, details}) {
 
 export default function Experience() {
     return (
-      <section id="experience" className="min-h-[60vh] flex flex-col md:flex-row">
-        <div className="md:w-1/3 w-full flex items-center justify-center text-black p-10">
-          <div className="text-center md:text-left max-w-md">
-            <h2 className="text-4xl font-bold mb-4">Experience</h2>
+      <section id="experience" className="py-24 sm:py-32">
+        <h2 className="sr-only">Experience</h2>
+        <div className="section-wrap grid gap-12 md:grid-cols-[1fr_2fr]">
+          <div>
+            <p className="section-label">Experience</p>
           </div>
-        </div>
-  
-        <div className="md:w-2/3 w-full bg-white p-10">
-          <ol className="relative border-l border-gray-300 space-y-8">
+          <ol className="relative border-l border-[#cbd0cb] space-y-10">
             <ExperienceCard
               title="Software Engineer"
               company="ZipRecruiter Inc."

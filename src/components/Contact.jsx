@@ -2,15 +2,16 @@ import { FiMail, FiLinkedin, FiGithub } from "react-icons/fi";
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-32 bg-white text-center">
-      <h2 className="text-4xl font-bold mb-8 text-black">Get in Touch</h2>
-      <p className="text-gray-800 mb-4">Open to collabs and projects.</p>
-      <div className="flex items-center justify-center gap-8 pt-4">
+    <section id="contact" className="bg-[#202a58] py-24 text-white sm:py-32">
+      <div className="section-wrap text-center">
+      <p className="eyebrow text-[#c7d0ff]">Contact</p>
+      <h2 className="display mx-auto mt-5 max-w-2xl text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Get in Touch</h2>
+      <p className="mx-auto mt-6 max-w-lg text-lg leading-8 text-[#d9dfff]">Open to collabs and projects.</p>
+      <div className="mt-10 flex items-center justify-center gap-7">
         <a
         href="mailto:aarushi.e.upadhyaya@gmail.com"
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="inline-flex text-blue-600 hover:text-blue-800 transition"
+        aria-label="Email Aarushi"
+        className="inline-flex h-11 w-11 items-center justify-center text-[#dce2ff] transition hover:text-white"
         >
           <FiMail size={40} />
         </a>
@@ -19,7 +20,8 @@ export default function Contact() {
         href="https://www.linkedin.com/in/aarushi-upadhyaya/"
         target="_blank" 
         rel="noopener noreferrer" 
-        className="inline-flex pb-1 text-blue-600 hover:text-blue-800 transition"
+        aria-label="Aarushi on LinkedIn, opens in a new tab"
+        className="inline-flex h-11 w-11 items-center justify-center text-[#dce2ff] transition hover:text-white"
         >
           <FiLinkedin size={40} />
         </a>
@@ -28,11 +30,12 @@ export default function Contact() {
         href="https://github.com/rushiu/"
         target="_blank" 
         rel="noopener noreferrer" 
-        className="inline-flex pb-1 text-blue-600 hover:text-blue-800 transition"
+        aria-label="Aarushi on GitHub, opens in a new tab"
+        className="inline-flex h-11 w-11 items-center justify-center text-[#dce2ff] transition hover:text-white"
         >
           <FiGithub size={40} />
         </a>
-      </div>
+      </div></div>
     </section>
   );
 }
